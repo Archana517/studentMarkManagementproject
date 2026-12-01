@@ -1,50 +1,21 @@
-# Student Mark Management System (Eclipse / Spring Boot)
-Java 17, Spring Boot 3.4.5, Spring Data JPA, MySQL 8.
 
-## Run
-1. Extract ZIP.
-2. Eclipse: File > Import > Maven > Existing Maven Projects; select this folder.
-3. Edit `src/main/resources/application.properties`; replace `YOUR_MYSQL_PASSWORD` with your MySQL root password (or leave blank if password is blank).
-4. Ensure MySQL service is running on port 3306.
-5. Run `com.student.StudentMarkManagementApplication` as Java Application.
-6. Open http://localhost:8080/
 
-The database `student_marks_db` is created automatically. Hibernate creates/updates `StudentMarks`.
-Schema: StudentID INT PK AUTO_INCREMENT, StudentName VARCHAR(100) NOT NULL, Subject VARCHAR(50) NOT NULL, Marks INT NOT NULL, ExamDate DATE NOT NULL.
+![image alt](https://github.com/Archana517/studentMarkManagementproject/blob/a201a2224f0147c5e05a6d6080bf81a2b93b8aa6/Screenshot%202026-12-01%20191308.png)
 
-## Four layers
-Layer 1 Presentation: REST controller + responsive UI (search, pagination, checkboxes, bulk delete, add/edit/delete, reports).
-Layer 2 Business: MarkService and MarkServiceImpl; marks 0-100, student name/subject nonblank.
-Layer 3 Persistence: StudentMark entity, MarkRepository, custom query signatures.
-Layer 4 Database: MySQL StudentMarks table.
+![image alt](https://github.com/Archana517/studentMarkManagementproject/blob/997c0f27b78409a08be621cb9101911d1f64a5cf/Screenshot%202026-11-30%20225230.png)
 
-## Required REST API
-POST /api/v1/marks -> 201
-GET /api/v1/marks -> 200
-GET /api/v1/marks/{studentId} -> 200
-PUT /api/v1/marks/{studentId} -> 200
-DELETE /api/v1/marks/{studentId} -> 204
-GET /api/v1/marks/reports/threshold?minMarks=60 -> 200
-GET /api/v1/marks/reports/subject?subject=Java -> 200
-GET /api/v1/marks/reports/top?limit=5 -> 200
-Extra UI bulk delete: DELETE /api/v1/marks with {"ids":[1,2]}.
+![image alt](https://github.com/Archana517/studentMarkManagementproject/blob/3b3608d2e570aefec85853c3ae03fd6bb8317569/Screenshot%202026-12-01%20193918.png)
 
-Sample POST/PUT JSON:
-{"studentName":"Ananya Rao","subject":"Java","marks":88,"examDate":"2026-11-30"}
+![image alt](https://github.com/Archana517/studentMarkManagementproject/blob/25bde34e0141e6baf6395046def9e5da4d87c713/Screenshot%202026-12-01%20191128.png)
 
-Note: ExamDate is required; use YYYY-MM-DD. Update MySQL credentials before running.
+![image alt](https://github.com/Archana517/studentMarkManagementproject/blob/da542cab318c81b94e0dc1b4157b2dcc01303aaf/Screenshot%202026-12-01%20191308.png)
 
-## Automatic result classification
-The dashboard calculates and displays Result from marks:
-- 75-100: Distinction
-- 60-74: First Class
-- 35-59: Pass
-- 0-34: Fail
+![image alt](https://github.com/Archana517/studentMarkManagementproject/blob/88bd666af858a909e9fb902c9e6da89aa4e61340/Screenshot%202026-12-01%20191546.png)
 
-These are project default cut-offs. Change the thresholds in `StudentMarkDTO.getResult()` if your college specifies different grading rules.
+![image alt](https://github.com/Archana517/studentMarkManagementproject/blob/d6acb81aa7e8839e74eb0f70122323cfab5cf919/Screenshot%202026-12-01%20191612.png)
 
-## Bootstrap and validation
-- Bootstrap 5.3.3 CSS and JavaScript bundle are loaded from jsDelivr CDN (internet is required for Bootstrap styling).
-- Client-side validation checks student name (2-100 letters/spaces), subject (2-50 characters), whole-number marks (0-100), and required exam date.
-- Server-side Jakarta Bean Validation independently checks name, subject, marks and exam date for REST requests. Invalid data returns HTTP 400.
-- Client checks improve usability; server-side validation remains authoritative.
+![image alt](https://github.com/Archana517/studentMarkManagementproject/blob/b9f08696e9371444d44ce2a372036fc69031eca4/Screenshot%202026-12-01%20192312.png)
+
+![image alt](https://github.com/Archana517/studentMarkManagementproject/blob/f2b35628663e350f3bd90a464470df53e5fa8016/Screenshot%202026-11-30%20225501.png)
+
+![image alt](https://github.com/Archana517/studentMarkManagementproject/blob/68b3874380f86db28bf8fbb493310303c959da04/Screenshot%202026-12-01%20192005.png)
