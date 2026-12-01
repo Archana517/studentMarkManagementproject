@@ -3,4 +3,4 @@
 ![image alt](https://github.com/Archana517/studentMarkManagementproject/blob/112471fd9716b56fb5eb376188ed190f9756e81d/Screenshot%202026-11-30%20225108.png)
 
 
-![image alt(https://github.com/Archana517/studentMarkManagementproject/blob/a201a2224f0147c5e05a6d6080bf81a2b93b8aa6/Screenshot%202026-12-01%20191308.png)
+![image alt](https://github.com/Archana517/studentMarkManagementproject/blob/a201a2224f0147c5e05a6d6080bf81a2b93b8aa6/Screenshot%202026-12-01%20191308.png)
